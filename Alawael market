@@ -1,0 +1,11 @@
+// main.dart - Market Al-Awael Core Implementation import 'package:flutter/material me.dart';
+import 'package:sqflite/sqflite.dart'; import 'package:path/path.dart'; void main() { runApp(const
+MarketApp()); } class MarketApp extends StatelessWidget { const MarketApp({Key? key}) : super(key:
+key); @override Widget build(BuildContext context) { return MaterialApp( title: 'تكرام اوألاెѝѹಲѝ౑ಖѧ౉تكرام لئاوألا',
+theme: ThemeData(primarySwatch: Colors.blue, fontFamily: 'Cairo'), home: const MainHomeScreen(),
+debugShowCheckedModeBanner: false, ); } } class MainHomeScreen extends StatefulWidget { const
+MainHomeScreen({Key? key}) : super(key: key); @override _MainHomeScreenState createState() =>
+_MainHomeScreenState(); } class _MainHomeScreenState extends State<MainHomeScreen> { double usdRate
+= 1.0; List<Map<String, dynamic>> products = []; // Update Exchange Rate and recalculate prices
+void updateUsdRate(double newRate) { setState(() { usdRate = newRate; for (var p in products) {
+p['local_price'] = (p['usd_price'] * usdRate) + p['margin']; } }); } @override Widget
